@@ -1,47 +1,41 @@
-# Weather App
+# Weather App - Transport Display
 
-Check the current weather on any city on the planet. Switch between metric and imperial units.
+Application météo destinée aux écrans d'information dans les transports en commun.
 
-![Alt img](https://images.ctfassets.net/zlsyc9paq6sa/3uBrJ07WSM40FpolgjInHY/7d886cb4187b52194bf9b63c183a1d3a/1627637330_x.gif)
+## Stack
 
-## Features
+- Next.js
+- JavaScript
+- CSS Modules
 
-1. User's ability to search cities
+## Modifications apportées
 
-2. Current local time and date
+Ce projet est un fork de [madzadev/weather-app](https://github.com/madzadev/weather-app).
 
-3. Temperatures and humidity
+Les modifications suivantes ont été réalisées :
 
-4. Wind speed and direction
+- Migration de l'API OpenWeatherMap vers [Open-Meteo](https://open-meteo.com/) (gratuite, sans clé API)
+- Suppression du moteur de recherche au profit d'un fichier de configuration `config.json`
+- Ajout du rafraîchissement automatique des données toutes les heures
 
-5. Sunrise and sunset times
+## Configuration
 
-6. Metric vs Imperial system
-
-7. Error handling and loading info
+La ville affichée se configure dans `config.json` à la racine du projet :
+```json
+{
+  "city": "Tours",
+  "country": "FR",
+  "latitude": 47.3941,
+  "longitude": 0.6848
+}
+```
 
 ## Installation
+```bash
+git clone <url-du-repo>
+cd weather-app
+npm install
+npm run dev
+```
 
-1. `git clone https://github.com/madzadev/weather-app.git`
-
-2. `cd weather-app`
-
-3. `npm install`
-
-4. Log-in to [Openweathermap.com](https://openweathermap.org/)
-
-5. Create an API key
-
-6. `cp .env.example .env.local`
-
-7. Paste API key for `OPENWEATHER_API_KEY`
-
-8. `npm run dev`
-
-## Contributions
-
-Any feature requests and pull requests are welcome!
-
-## License
-
-The project is under [MIT license](https://choosealicense.com/licenses/mit/).
+L'application est accessible sur http://localhost:3000
