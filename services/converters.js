@@ -6,7 +6,8 @@ export const kmToMiles = (km) => (km / 1.609).toFixed(1);
 
 export const timeTo12HourFormat = (time) => {
 	let [hours, minutes] = time.split(":");
-	return `${(hours %= 12) ? hours : 12}:${minutes}`;
+	hours %= 12;
+	return `${hours ? hours : 12}:${minutes}`;
 };
 
 export const degToCompass = (num) => {

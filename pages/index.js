@@ -29,7 +29,7 @@ export const App = () => {
 			setCityInput("");
 		};
 		getData();
-	}, [triggerFetch]);
+	}, [cityInput]);
 
 	const changeSystem = () =>
 		unitSystem === "metric"
@@ -67,7 +67,7 @@ export const App = () => {
 				<UnitSwitch onClick={changeSystem} unitSystem={unitSystem} />
 			</ContentBox>
 		</div>
-	) : weatherData && weatherData.message ? (
+	) : weatherData?.message ? (
 		<ErrorScreen errorMessage="City not found, try again!">
 			<Search
 				onFocus={(e) => (e.target.value = "")}

@@ -6,15 +6,15 @@ import {
 } from "./converters";
 
 export const getWindSpeed = (unitSystem, windInMps) =>
-	unitSystem == "metric" ? windInMps : mpsToMph(windInMps);
+	unitSystem === "metric" ? windInMps : mpsToMph(windInMps);
 
 export const getVisibility = (unitSystem, visibilityInMeters) =>
-	unitSystem == "metric"
+	unitSystem === "metric"
 		? (visibilityInMeters / 1000).toFixed(1)
 		: kmToMiles(visibilityInMeters / 1000);
 
 export const getTime = (unitSystem, currentTime, timezone) =>
-	unitSystem == "metric"
+	unitSystem === "metric"
 		? unixToLocalTime(currentTime, timezone)
 		: timeTo12HourFormat(unixToLocalTime(currentTime, timezone));
 

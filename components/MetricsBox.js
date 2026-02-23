@@ -21,7 +21,7 @@ export const MetricsBox = ({ weatherData, unitSystem }) => {
 				title={"Wind speed"}
 				iconSrc={"/icons/wind.png"}
 				metric={getWindSpeed(unitSystem, weatherData.wind.speed)}
-				unit={unitSystem == "metric" ? "m/s" : "m/h"}
+				unit={unitSystem === "metric" ? "m/s" : "m/h"}
 			/>
 			<MetricsCard
 				title={"Wind direction"}
@@ -32,7 +32,7 @@ export const MetricsBox = ({ weatherData, unitSystem }) => {
 				title={"Visibility"}
 				iconSrc={"/icons/binocular.png"}
 				metric={getVisibility(unitSystem, weatherData.visibility)}
-				unit={unitSystem == "metric" ? "km" : "miles"}
+				unit={unitSystem === "metric" ? "km" : "miles"}
 			/>
 			<MetricsCard
 				title={"Sunrise"}
